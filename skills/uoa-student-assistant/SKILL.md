@@ -1,11 +1,19 @@
 ---
 name: uoa-student-assistant
-description: Coordinate University of Auckland study planning across Canvas, CodeRunner, Student Services Online, the official course catalogue, and the Library. Use for weekly plans, course resources, past papers, programming practice, timetables, grades, GPA, degree progress, or enrolment planning.
+description: Coordinate University of Auckland study planning across Canvas, CodeRunner, Student Services Online, the official course catalogue, and the Library. Use for personal coaching, daily check-ins, continuing a study session, weekly plans, course resources, past papers, programming practice, timetables, grades, GPA, degree progress, or enrolment planning.
 ---
 
 # UoA Student Assistant
 
 Turn a UoA study request into a sourced answer or a plan the student can follow. Use Chinese when the user speaks Chinese and keep the site's labels when they help navigation.
+
+## Personal coaching
+
+When the student asks “今天学什么” or “接着上次学”, run `python scripts/study_agent.py check-in` relative to this installed skill. If current course timing matters, collect evidence as described in Study planning and pass the resulting input with `--evidence PATH`. Show the relevant due date and source, choose one feasible next step from the plan or the student's open goals, and ask an opening question for that study session. If the queue is empty, help the student choose a concrete outcome and available time.
+
+When asked to remember a goal, run `add "goal" --course "course"` through the same script. For a progress report associated with a known goal, use `reflect ID --minutes N --learned "observation" --next "next step"` when the student asks to save it. Use `--done` in place of `--next` when the student finishes their personal goal. Ask for missing details before recording. Use `history` when the student asks for a retrospective, then use their own observations to suggest one targeted practice question. Personal completion refers only to the coaching goal. Never infer a Canvas submission from it.
+
+The default database is `~/.uoa-study/coach.sqlite3` on the current machine. For a private workspace chosen by the student, supply `--state PATH` before every command. Explain the location when first saving. If private persistent storage is unavailable, keep this conversation's coaching state in chat.
 
 ## Task routing
 
@@ -24,7 +32,7 @@ Turn a UoA study request into a sourced answer or a plan the student can follow.
 ## Shared workflow
 
 1. Resolve the requested output, courses and year/term from the request and visible records. For a weekly brief, check the selected courses and plan for the requested local date range. For enrolment, ask for the target year/term if it cannot be determined. Retrieve only the sources needed for the outcome.
-2. Use official sources for rules and the current supported browser for private records. Verify each service separately. Follow observed links and visible controls. Reuse the Canvas navigation and download guidance from `auckland-canvas` when installed. The action and sign-in rules here apply to the combined workflow.
+2. Use official sources for rules and the current supported browser for private records. Verify each service separately. Follow observed links and visible controls. Reuse the Canvas navigation and download guidance from `uoa-canvas-connector` when installed. The action and sign-in rules here apply to the combined workflow.
 3. Preserve course, year/term, source title/link, status and time checked in Pacific/Auckland. Keep personal due dates, general due dates, and submission close times separate. Use SSO for official personal classes, exam schedules and final results. Use the current course's Canvas or linked assessment page for its assignment rules. Show conflicting evidence and whether a service was blocked or unchecked.
 4. Provide a usable next action, such as a seven-day schedule, a set of readings and practice in order, or a main and backup timetable. Label planned study blocks and estimates separately from official events. Continue useful work from the available sources during login handoff.
 
