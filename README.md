@@ -45,3 +45,17 @@ python skills/uoa-student-assistant/scripts/gpa.py examples/course-history.csv
 Run `python -m unittest discover -s tests` to check the helpers. The examples and tests use synthetic data.
 
 Read the [security and privacy notes](SECURITY.md) before using the skill on real course material. See [MIT License](LICENSE) for the source code and documentation in this repository.
+
+## 跨对话学习陪练
+
+在安装了技能的 Codex 工作区可以说「帮我记住 COMPSCI 的目标：独立解释 BFS」，下次说「接着上次学」。复盘时可以说「帮我记下这次学了 20 分钟，已经能解释队列，下次从画遍历树开始」。学习记录默认保存在当前机器的 `~/.uoa-study/coach.sqlite3`。使用同一份数据库即可接续进度。
+
+从仓库根目录可以直接体验同一流程。以下命令使用独立的演示数据库，示例中的 1 是新数据库的第一个目标编号。
+
+```sh
+python skills/uoa-student-assistant/scripts/study_agent.py --state demo.sqlite3 add "独立解释 BFS" --course "SAMPLE 100"
+python skills/uoa-student-assistant/scripts/study_agent.py --state demo.sqlite3 check-in --evidence examples/weekly-plan.json
+python skills/uoa-student-assistant/scripts/study_agent.py --state demo.sqlite3 reflect 1 --minutes 20 --learned "能解释队列" --next "画一棵遍历树"
+python skills/uoa-student-assistant/scripts/study_agent.py --state demo.sqlite3 check-in
+python skills/uoa-student-assistant/scripts/study_agent.py --state demo.sqlite3 history
+```
